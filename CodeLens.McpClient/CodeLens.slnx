@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CodeLens.McpServer/CodeLens.McpServer.csproj" />
+  <Project Path="CodeLens.McpClient.csproj" />
+</Solution>
