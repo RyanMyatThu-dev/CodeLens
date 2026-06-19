@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using Microsoft.Extensions.Options;
-using CodeLens.McpServer.Core.Configuration;
+using CodeLens.McpServer.Shared.Configuration;
 
-namespace CodeLens.McpServer.Core.Security
+namespace CodeLens.McpServer.Shared.Security
 {
     public class PathValidationService : IPathValidationService
     {

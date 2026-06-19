@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CodeLens.McpServer.Core.Shared
+namespace CodeLens.McpServer.Shared.Roslyn
 {
     public class RoslynAnalyzerService : IRoslynAnalyzerService
     {
@@ -78,8 +78,8 @@ namespace CodeLens.McpServer.Core.Shared
 
             // Count logical AND / OR operators (&&, ||) and null-coalescing operator (??) in expressions
             var logicalOperators = methodNode.DescendantNodes().OfType<BinaryExpressionSyntax>()
-                .Where(binExpr => 
-                    binExpr.IsKind(SyntaxKind.LogicalAndExpression) || 
+                .Where(binExpr =>
+                    binExpr.IsKind(SyntaxKind.LogicalAndExpression) ||
                     binExpr.IsKind(SyntaxKind.LogicalOrExpression) ||
                     binExpr.IsKind(SyntaxKind.CoalesceExpression)); // ??
 

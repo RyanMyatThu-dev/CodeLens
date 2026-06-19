@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace CodeLens.McpServer.Core.Configuration
+namespace CodeLens.McpServer.Shared.Configuration
 {
     public class McpServerOptions
     {

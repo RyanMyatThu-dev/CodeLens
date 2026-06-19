@@ -4,10 +4,11 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using ModelContextProtocol;
-using CodeLens.McpServer.Core.Configuration;
-using CodeLens.McpServer.Core.Security;
-using CodeLens.McpServer.Core.Shared;
-using CodeLens.McpServer.Core.Explanation;
+using CodeLens.McpServer.Shared.Configuration;
+using CodeLens.McpServer.Shared.Security;
+using CodeLens.McpServer.Shared.Roslyn;
+using CodeLens.McpServer.Features.CodeExplanation;
+using CodeLens.McpServer.Features.FileSystem;
 using System;
 using System.IO;
 
@@ -39,6 +40,7 @@ builder.Services.Configure<McpServerOptions>(options =>
 builder.Services.AddSingleton<IPathValidationService, PathValidationService>();
 builder.Services.AddSingleton<IRoslynAnalyzerService, RoslynAnalyzerService>();
 builder.Services.AddSingleton<ICodeExplainerService, CodeExplainerService>();
+builder.Services.AddSingleton<IFileSystemService, FileSystemService>();
 
 // 3. Configure MCP Server and register tools in assembly
 builder.Services.AddMcpServer()

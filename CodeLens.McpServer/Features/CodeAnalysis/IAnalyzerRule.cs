@@ -1,7 +1,7 @@
 using Microsoft.CodeAnalysis;
 using System.Collections.Generic;
 
-namespace CodeLens.McpServer.Core.Analyzer
+namespace CodeLens.McpServer.Features.CodeAnalysis
 {
     public interface IAnalyzerRule
     {

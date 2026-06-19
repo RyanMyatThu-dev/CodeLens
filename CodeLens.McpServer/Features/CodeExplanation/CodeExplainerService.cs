@@ -1,14 +1,15 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using CodeLens.McpServer.Core.Shared;
+using CodeLens.McpServer.Shared.Roslyn;
+using CodeLens.McpServer.Shared.Security;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace CodeLens.McpServer.Core.Explanation
+namespace CodeLens.McpServer.Features.CodeExplanation
 {
     public class CodeExplainerService : ICodeExplainerService
     {
@@ -39,7 +40,7 @@ namespace CodeLens.McpServer.Core.Explanation
 
                 // 2. Roslyn AST parsing
                 var tree = _analyzerService.ParseCode(code);
-                var root = tree.GetRoot(); 
+                var root = tree.GetRoot();
 
                 // 3. Diagnostics
                 result.SyntaxDiagnostics = _analyzerService.GetDiagnostics(tree);
@@ -277,7 +278,7 @@ namespace CodeLens.McpServer.Core.Explanation
             return result;
         }
 
-        public async Task<ExplanationResult> ExplainFileAsync(string filePath, Security.IPathValidationService pathValidationService, string detailLevel = "detailed")
+        public async Task<ExplanationResult> ExplainFileAsync(string filePath, IPathValidationService pathValidationService, string detailLevel = "detailed")
         {
             if (pathValidationService == null) throw new ArgumentNullException(nameof(pathValidationService));
 

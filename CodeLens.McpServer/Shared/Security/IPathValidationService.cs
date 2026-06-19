@@ -1,4 +1,4 @@
-namespace CodeLens.McpServer.Core.Security
+namespace CodeLens.McpServer.Shared.Security
 {
     public interface IPathValidationService
     {

@@ -1,18 +1,18 @@
-using CodeLens.McpServer.Core.Shared;
+using CodeLens.McpServer.Shared.Security;
 using ModelContextProtocol.Server;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
 
-namespace CodeLens.McpServer.Core.Explanation
+namespace CodeLens.McpServer.Features.CodeExplanation
 {
     [McpServerToolType]
-    public class CodeAnalysisTools
+    public class ExplainCodeTool
     {
         private readonly ICodeExplainerService _explainerService;
-        private readonly Security.IPathValidationService _pathValidationService;
+        private readonly IPathValidationService _pathValidationService;
 
-        public CodeAnalysisTools(ICodeExplainerService explainerService, Security.IPathValidationService pathValidationService)
+        public ExplainCodeTool(ICodeExplainerService explainerService, IPathValidationService pathValidationService)
         {
             _explainerService = explainerService ?? throw new ArgumentNullException(nameof(explainerService));
             _pathValidationService = pathValidationService ?? throw new ArgumentNullException(nameof(pathValidationService));

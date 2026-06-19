@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
-using CodeLens.McpServer.Core.Shared;
+using CodeLens.McpServer.Shared.Security;
 
-namespace CodeLens.McpServer.Core.Explanation
+namespace CodeLens.McpServer.Features.CodeExplanation
 {
     public interface ICodeExplainerService
     {
@@ -13,6 +13,6 @@ namespace CodeLens.McpServer.Core.Explanation
         /// <summary>
         /// Safely reads a file from disk (subject to boundary checks) and analyzes it.
         /// </summary>
-        Task<ExplanationResult> ExplainFileAsync(string filePath, Security.IPathValidationService pathValidationService, string detailLevel = "detailed");
+        Task<ExplanationResult> ExplainFileAsync(string filePath, IPathValidationService pathValidationService, string detailLevel = "detailed");
     }
 }

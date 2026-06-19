@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Collections.Generic;
 
-namespace CodeLens.McpServer.Core.Shared
+namespace CodeLens.McpServer.Shared.Roslyn
 {
     public interface IRoslynAnalyzerService
     {

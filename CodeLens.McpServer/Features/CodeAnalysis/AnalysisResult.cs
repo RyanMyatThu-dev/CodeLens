@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CodeLens.McpServer.Core.Analyzer;
+namespace CodeLens.McpServer.Features.CodeAnalysis;
 
 public class AnalysisResult
 {
