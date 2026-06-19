@@ -1,0 +1,212 @@
+{
+  "main": {
+    "id": "4a13784fa01d90d7",
+    "type": "split",
+    "children": [
+      {
+        "id": "687ae4ec2b372e9a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b5d57ef392efb958",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Project-Context/Project_Context.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Project_Context"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e72bb646f095a944",
+    "type": "split",
+    "children": [
+      {
+        "id": "26a449f54ed617e4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a2cec9924cdd4ed8",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "b4f487ce52b8f4ad",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "87ff801349a98924",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "5f2f137edf482216",
+    "type": "split",
+    "children": [
+      {
+        "id": "c5e8fcdb9674a769",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f20ebe515509ef05",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Project-Context/Project_Context.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Project_Context"
+            }
+          },
+          {
+            "id": "c405b12e057b17bf",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Project-Context/Project_Context.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Project_Context"
+            }
+          },
+          {
+            "id": "0d21953d75ebe632",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "5fe441b930725430",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "1706b19d8f5258e4",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Project-Context/Project_Context.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Project_Context"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "b5d57ef392efb958",
+  "lastOpenFiles": [
+    "Project-Context/RESOURCES.md",
+    "Project-Context/Project_Context.md",
+    "Project-Context/NOTES.md",
+    "Project-Context/MISSION.md",
+    "Learning-Records/0004-http-interceptors-and-quotas.md",
+    "Learning-Records/0002-llm-orchestration.md",
+    "Learning-Records/0001-options-pattern.md",
+    "Documents-To-Read/0001-mcp-server-architecture.md",
+    "Documents-To-Read/0003-wiring-di.md",
+    "Documents-To-Read/0010-openai-compatible-endpoints.md",
+    "Documents-To-Read/0009-http-interceptors.md",
+    "Documents-To-Read/0002-options-pattern.md",
+    "Welcome.md",
+    "Documents-To-Read/0008-api-rate-limits.md",
+    "Documents-To-Read/0007-exception-details.md",
+    "Documents-To-Read/0006-user-secrets.md",
+    "Documents-To-Read/0005-semantic-kernel-basics.md",
+    "Documents-To-Read/0004-mcp-client-llm-orchestration.md",
+    "Learning-Records/0005-openai-compatibility.md",
+    "Learning-Records/0003-swallowing-exceptions.md",
+    "Documents-To-Read",
+    "Learning-Records",
+    "Project-Context"
+  ]
+}
