@@ -1,15 +1,14 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using CodeLens.McpServer.Core.Interfaces;
-using CodeLens.McpServer.Core.Models;
+using CodeLens.McpServer.Core.Shared;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace CodeLens.McpServer.Core.Services
+namespace CodeLens.McpServer.Core.Explanation
 {
     public class CodeExplainerService : ICodeExplainerService
     {
@@ -40,7 +39,7 @@ namespace CodeLens.McpServer.Core.Services
 
                 // 2. Roslyn AST parsing
                 var tree = _analyzerService.ParseCode(code);
-                var root = tree.GetRoot();
+                var root = tree.GetRoot(); 
 
                 // 3. Diagnostics
                 result.SyntaxDiagnostics = _analyzerService.GetDiagnostics(tree);
@@ -278,11 +277,11 @@ namespace CodeLens.McpServer.Core.Services
             return result;
         }
 
-        public async Task<ExplanationResult> ExplainFileAsync(string filePath, ServerConfig config, string detailLevel = "detailed")
+        public async Task<ExplanationResult> ExplainFileAsync(string filePath, Security.IPathValidationService pathValidationService, string detailLevel = "detailed")
         {
-            if (config == null) throw new ArgumentNullException(nameof(config));
+            if (pathValidationService == null) throw new ArgumentNullException(nameof(pathValidationService));
 
-            if (!config.IsPathSafe(filePath, out string resolvedFullPath))
+            if (!pathValidationService.IsPathSafe(filePath, out string resolvedFullPath))
             {
                 throw new UnauthorizedAccessException($"Access to path '{filePath}' is denied. The path is outside the authorized workspace boundaries.");
             }

@@ -361,3 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Teaching Workspace
+MISSION.md
+RESOURCES.md
+NOTES.md
+learning-records/
+reference/
+lessons/
+assets/

@@ -1,40 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.IO;
-using System.Linq;
+using Microsoft.Extensions.Options;
+using CodeLens.McpServer.Core.Configuration;
 
-namespace CodeLens.McpServer
+namespace CodeLens.McpServer.Core.Security
 {
-    public class ServerConfig
+    public class PathValidationService : IPathValidationService
     {
-        /// <summary>
-        /// The list of safe directory paths that the server is allowed to read files from.
-        /// </summary>
-        public List<string> AllowedPaths { get; set; } = new();
+        private readonly McpServerOptions _options;
 
-        /// <summary>
-        /// Adds a workspace directory to the allowed safe paths.
-        /// </summary>
-        public void AddAllowedPath(string path)
+        // Dependency Injection automatically provides the options
+        public PathValidationService(IOptions<McpServerOptions> options)
         {
-            if (string.IsNullOrWhiteSpace(path)) return;
-            try
-            {
-                var fullPath = Path.GetFullPath(path);
-                if (!AllowedPaths.Contains(fullPath))
-                {
-                    AllowedPaths.Add(fullPath);
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"[Config] Failed to resolve and add allowed path '{path}': {ex.Message}");
-            }
+            _options = options?.Value ?? throw new ArgumentNullException(nameof(options));
         }
 
-        /// <summary>
-        /// Validates that a file path is safe and does not escape any allowed paths.
-        /// </summary>
         public bool IsPathSafe(string filePath, out string resolvedFullPath)
         {
             resolvedFullPath = string.Empty;
@@ -49,14 +29,13 @@ namespace CodeLens.McpServer
                 resolvedFullPath = Path.GetFullPath(filePath);
 
                 // Ensure it resides under at least one of the allowed directories
-                foreach (var allowedPath in AllowedPaths)
+                foreach (var allowedPath in _options.AllowedPaths)
                 {
                     var canonicalAllowed = Path.GetFullPath(allowedPath);
 
                     // Simple path boundary checks
                     if (resolvedFullPath.StartsWith(canonicalAllowed, StringComparison.OrdinalIgnoreCase))
                     {
-                        // Match directory boundaries exactly (e.g., /app/src matches /app/src/Program.cs but not /app/src_other/Program.cs)
                         if (resolvedFullPath.Length == canonicalAllowed.Length ||
                             resolvedFullPath[canonicalAllowed.Length] == Path.DirectorySeparatorChar ||
                             resolvedFullPath[canonicalAllowed.Length] == Path.AltDirectorySeparatorChar ||
@@ -70,7 +49,7 @@ namespace CodeLens.McpServer
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[Config] Path safety validation threw exception for '{filePath}': {ex.Message}");
+                Console.Error.WriteLine($"[Security] Path validation threw exception for '{filePath}': {ex.Message}");
             }
 
             return false;

@@ -1,22 +1,21 @@
-using CodeLens.McpServer.Core.Interfaces;
-using CodeLens.McpServer.Core.Models;
+using CodeLens.McpServer.Core.Shared;
 using ModelContextProtocol.Server;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
 
-namespace CodeLens.McpServer.Core.Tools
+namespace CodeLens.McpServer.Core.Explanation
 {
     [McpServerToolType]
     public class CodeAnalysisTools
     {
         private readonly ICodeExplainerService _explainerService;
-        private readonly ServerConfig _serverConfig;
+        private readonly Security.IPathValidationService _pathValidationService;
 
-        public CodeAnalysisTools(ICodeExplainerService explainerService, ServerConfig serverConfig)
+        public CodeAnalysisTools(ICodeExplainerService explainerService, Security.IPathValidationService pathValidationService)
         {
             _explainerService = explainerService ?? throw new ArgumentNullException(nameof(explainerService));
-            _serverConfig = serverConfig ?? throw new ArgumentNullException(nameof(serverConfig));
+            _pathValidationService = pathValidationService ?? throw new ArgumentNullException(nameof(pathValidationService));
         }
 
         [McpServerTool]
@@ -36,7 +35,7 @@ namespace CodeLens.McpServer.Core.Tools
                 if (!string.IsNullOrWhiteSpace(filePath))
                 {
                     // Explains from safe file path
-                    return await _explainerService.ExplainFileAsync(filePath, _serverConfig, detailLevel);
+                    return await _explainerService.ExplainFileAsync(filePath, _pathValidationService, detailLevel);
                 }
 
                 // Explains raw code string

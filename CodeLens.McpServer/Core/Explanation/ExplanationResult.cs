@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace CodeLens.McpServer.Core.Models
+namespace CodeLens.McpServer.Core.Explanation
 {
     public class ExplanationResult
     {
