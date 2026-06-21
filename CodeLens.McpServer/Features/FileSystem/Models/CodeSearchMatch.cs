@@ -1,6 +1,6 @@
-namespace CodeLens.McpServer.Features.FileSystem.Dtos
+namespace CodeLens.McpServer.Features.FileSystem.Models
 {
-    public class CodeSearchMatchDto
+    public class CodeSearchMatch
     {
         public string RelativePath { get; set; } = string.Empty;
         public int LineNumber { get; set; }

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using CodeLens.McpServer.Features.CodeExplanation.Models;
 
 namespace CodeLens.McpServer.Features.CodeExplanation
 {

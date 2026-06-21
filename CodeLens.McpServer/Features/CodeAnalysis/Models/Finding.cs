@@ -1,6 +1,6 @@
 using Microsoft.CodeAnalysis;
 
-namespace CodeLens.McpServer.Features.CodeAnalysis
+namespace CodeLens.McpServer.Features.CodeAnalysis.Models
 {
     public class Finding
     {

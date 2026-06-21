@@ -3,6 +3,7 @@ using ModelContextProtocol.Server;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
+using CodeLens.McpServer.Features.CodeExplanation.Models;
 
 namespace CodeLens.McpServer.Features.CodeExplanation
 {

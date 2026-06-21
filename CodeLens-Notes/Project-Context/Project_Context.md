@@ -20,7 +20,8 @@ This Obsidian vault serves as the single source of truth. Navigate the vault thr
 - [[PRD]] - The Product Requirements Document and MVP scope.
 - [[Progress_Tracker]] - Our step-by-step roadmap and current status.
 - Foundational goals & rules: [[MISSION]], [[NOTES]], [[RESOURCES]]
+- Vertical Feature Slices: [[FileSystem_Slice]]
 
 ### 🧠 Knowledge Base
-- **Learning Records**: Notes from implemented features and patterns (e.g., [[0001-options-pattern]], [[0002-llm-orchestration]], [[0003-swallowing-exceptions]], [[0004-http-interceptors-and-quotas]], [[0005-openai-compatibility]]).
+- **Learning Records**: Notes from implemented features and patterns (e.g., [[0001-options-pattern]], [[0002-llm-orchestration]], [[0003-swallowing-exceptions]], [[0004-http-interceptors-and-quotas]], [[0005-openai-compatibility]], [[0006-model-separation-in-vertical-slices]]).
 - **Documents to Read**: Reading resources for each lesson (e.g., [[0001-mcp-server-architecture]], [[0002-options-pattern]], [[0003-wiring-di]], [[0004-mcp-client-llm-orchestration]], [[0005-semantic-kernel-basics]], [[0006-user-secrets]], [[0007-exception-details]], [[0008-api-rate-limits]], [[0009-http-interceptors]], [[0010-openai-compatible-endpoints]]).

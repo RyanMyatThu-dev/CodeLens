@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using CodeLens.McpServer.Shared.Security;
-using CodeLens.McpServer.Features.FileSystem.Dtos;
+using CodeLens.McpServer.Features.FileSystem.Models;
 
 namespace CodeLens.McpServer.Features.FileSystem
 {
@@ -17,7 +17,7 @@ namespace CodeLens.McpServer.Features.FileSystem
             _pathValidationService = pathValidationService ?? throw new ArgumentNullException(nameof(pathValidationService));
         }
 
-        public Task<IEnumerable<FileSystemNodeDto>> ListDirectoryAsync(string path)
+        public Task<IEnumerable<FileSystemNode>> ListDirectoryAsync(string path)
         {
             if (!_pathValidationService.IsPathSafe(path, out var fullPath))
             {
@@ -30,7 +30,7 @@ namespace CodeLens.McpServer.Features.FileSystem
             }
 
             var entries = Directory.GetFileSystemEntries(fullPath);
-            var results = entries.Select(entry => new FileSystemNodeDto
+            var results = entries.Select(entry => new FileSystemNode
             {
                 Name = Path.GetFileName(entry),
                 IsDirectory = Directory.Exists(entry)
@@ -54,7 +54,7 @@ namespace CodeLens.McpServer.Features.FileSystem
             return await File.ReadAllTextAsync(fullPath);
         }
 
-        public Task<IEnumerable<CodeSearchMatchDto>> SearchCodeAsync(string directory, string searchTerm)
+        public Task<IEnumerable<CodeSearchMatch>> SearchCodeAsync(string directory, string searchTerm)
         {
             if (!_pathValidationService.IsPathSafe(directory, out var fullPath))
             {
@@ -66,7 +66,7 @@ namespace CodeLens.McpServer.Features.FileSystem
                 throw new DirectoryNotFoundException($"Directory '{directory}' does not exist.");
             }
 
-            var results = new List<CodeSearchMatchDto>();
+            var results = new List<CodeSearchMatch>();
             var files = Directory.GetFiles(fullPath, "*.*", SearchOption.AllDirectories);
 
             foreach (var file in files)
@@ -86,7 +86,7 @@ namespace CodeLens.McpServer.Features.FileSystem
                     {
                         if (line.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
                         {
-                            results.Add(new CodeSearchMatchDto
+                            results.Add(new CodeSearchMatch
                             {
                                 RelativePath = Path.GetRelativePath(fullPath, file),
                                 LineNumber = lineNumber,
@@ -102,7 +102,7 @@ namespace CodeLens.McpServer.Features.FileSystem
                 }
             }
 
-            return Task.FromResult<IEnumerable<CodeSearchMatchDto>>(results);
+            return Task.FromResult<IEnumerable<CodeSearchMatch>>(results);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using CodeLens.McpServer.Shared.Security;
+using CodeLens.McpServer.Features.CodeExplanation.Models;
 
 namespace CodeLens.McpServer.Features.CodeExplanation
 {

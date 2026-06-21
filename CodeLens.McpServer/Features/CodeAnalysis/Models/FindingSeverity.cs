@@ -1,4 +1,4 @@
-namespace CodeLens.McpServer.Features.CodeAnalysis
+namespace CodeLens.McpServer.Features.CodeAnalysis.Models
 {
     public enum FindingSeverity
     {
